@@ -7,13 +7,14 @@
 		<UserSecretsId>a1d5f361-a3a2-4f70-9c4e-54a1661beaa3</UserSecretsId>
 		<DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
 		<DockerfileContext>..\..</DockerfileContext>
+		<DockerComposeProjectPath>..\..\docker-compose.dcproj</DockerComposeProjectPath>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<!-- Health checks -->
 		<PackageReference Include="AspNetCore.HealthChecks.NpgSql" Version="9.0.0" />
 		<PackageReference Include="AspNetCore.HealthChecks.UI.Client" Version="9.0.0" />
-		
+
 		<!-- API / OpenAPI -->
 		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
 		<PackageReference Include="Scalar.AspNetCore" Version="3.6.0" />
@@ -25,7 +26,7 @@
 		<PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.22.0" />
 		<PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.22.0" />
 		<PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.22.0" />
-		
+
 		<!-- Authentication -->
 		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
 		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
@@ -33,6 +34,10 @@
 		<!-- Persistence (EF Core + PostgreSQL) -->
 		<PackageReference Include="EFCore.NamingConventions" Version="11.0.0" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.1" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1">
 			<PrivateAssets>all</PrivateAssets>
@@ -43,7 +48,7 @@
 
 		<!-- Tooling -->
 		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.24.2-preview.1" />
-		
+
 		<!-- Handlers, validation, logging (MediatR-free) -->
 		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
 		<PackageReference Include="Microsoft.Extensions.Caching.Hybrid" Version="11.1.0" />
@@ -54,8 +59,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="Database\Migrations\" />
-	  <Folder Include="Features\" />
+		<Folder Include="Database\Migrations\" />
+		<Folder Include="Features\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="VerticalSlice.Api.UnitTests" />
+		<InternalsVisibleTo Include="IntegrationTests" />
 	</ItemGroup>
 
 </Project>

@@ -2,5 +2,12 @@
   <Folder Name="/src/">
     <Project Path="src/VerticalSlice.Api/VerticalSlice.Api.csproj" />
   </Folder>
-  <Folder Name="/tests/" />
+  <Folder Name="/tests/">
+    <Project Path="tests/ArchitectureTests/ArchitectureTests.csproj" Id="c079663c-3b55-4dc1-afae-a8b2bc79d3ca" />
+    <Project Path="tests/IntegrationTests/IntegrationTests.csproj" Id="7eee5075-b4cf-43e8-b902-9db8d32cc358" />
+    <Project Path="tests/VerticalSlice.Api.UnitTests/VerticalSlice.Api.UnitTests/VerticalSlice.Api.UnitTests.csproj" Id="e2d4bd72-37fd-41a5-b501-2675d0f8e663" />
+  </Folder>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
 </Solution>

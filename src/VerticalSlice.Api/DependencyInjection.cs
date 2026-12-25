@@ -33,11 +33,12 @@ public static class DependencyInjection
                 .WithScopedLifetime());
 
             services.Decorate(typeof(ICommandHandler<,>), typeof(ValidationDecorator.CommandHandler<,>));
-            services.Decorate(typeof(ICommandHandler<>), typeof(ValidationDecorator.CommandBaseHandler<>));
+            // Commands without a response are optional in this template.
+            services.TryDecorate(typeof(ICommandHandler<>), typeof(ValidationDecorator.CommandBaseHandler<>));
 
             services.Decorate(typeof(IQueryHandler<,>), typeof(LoggingDecorator.QueryHandler<,>));
             services.Decorate(typeof(ICommandHandler<,>), typeof(LoggingDecorator.CommandHandler<,>));
-            services.Decorate(typeof(ICommandHandler<>), typeof(LoggingDecorator.CommandBaseHandler<>));
+            services.TryDecorate(typeof(ICommandHandler<>), typeof(LoggingDecorator.CommandBaseHandler<>));
 
             services.Scan(scan => scan.FromAssembliesOf(typeof(DependencyInjection))
                 .AddClasses(classes => classes.AssignableTo(typeof(IDomainEventHandler<>)), publicOnly: false)
@@ -51,8 +52,6 @@ public static class DependencyInjection
 
         public IServiceCollection AddPresentation()
         {
-            // REMARK: If you want to use Controllers, you'll need this.
-            services.AddControllers();
 
             services.AddExceptionHandler<GlobalExceptionHandler>();
             services.AddProblemDetails();

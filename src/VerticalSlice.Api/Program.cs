@@ -61,7 +61,7 @@ app.UseRateLimiter();
 await app.RunAsync();
 
 // REMARK: Required for functional and integration tests to work.
-namespace Web.Api
+namespace VerticalSlice.Api
 {
     public partial class Program;
 }
